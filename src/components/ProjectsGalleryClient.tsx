@@ -15,6 +15,7 @@ import {
   CheckCircle2,
   Clock,
   Wrench,
+  Maximize2,
 } from "lucide-react";
 import {
   ARCHIVE_PROJECTS,
@@ -27,6 +28,7 @@ import {
 import { getUiStrings } from "@/data/uiStrings";
 import { useLanguage } from "@/context/LanguageContext";
 import { ManagedMediaImage } from "@/components/ManagedMediaImage";
+import { ImageLightbox } from "@/components/ImageLightbox";
 
 const CATEGORY_FILTERS: Array<"All" | ProjectCategory> = [
   "All",
@@ -88,6 +90,7 @@ export function ProjectsGalleryClient({
   >("All Locations");
   const [showAllArchive, setShowAllArchive] = useState(defaultShowAllArchive);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const featuredSource = useMemo(
     () => initialProjects ?? PROJECTS,
@@ -249,7 +252,7 @@ export function ProjectsGalleryClient({
           viewport={{ once: true, amount: "some" }}
           className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
-          {filteredProjects.map((project) => {
+          {filteredProjects.map((project, idx) => {
             const isExpanded = expandedId === project.id;
             return (
               <motion.article
@@ -258,12 +261,24 @@ export function ProjectsGalleryClient({
                 className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border-warm bg-surface shadow-2xs transition-all duration-200 hover:border-gold hover:shadow-md"
               >
                 <div className="p-4 pb-0">
-                  <div className="relative aspect-[16/10] max-h-[210px] w-full overflow-hidden rounded-xl border border-border-warm bg-cream">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLightboxIndex(idx);
+                    }}
+                    aria-label={`View full photo of ${project.title}`}
+                    className="relative block aspect-[16/10] max-h-[210px] w-full cursor-zoom-in overflow-hidden rounded-xl border border-border-warm bg-cream text-left focus:outline-none focus:ring-2 focus:ring-gold"
+                  >
                     <ManagedMediaImage
                       image={project.image}
                       className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     />
-                  </div>
+                    <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md bg-navy/85 px-2.5 py-1 text-[11px] font-semibold text-white opacity-90 shadow-xs backdrop-blur-xs transition-opacity group-hover:opacity-100">
+                      <Maximize2 className="h-3 w-3 text-gold" aria-hidden="true" />
+                      <span>View Photo</span>
+                    </span>
+                  </button>
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between p-5">
@@ -406,6 +421,18 @@ export function ProjectsGalleryClient({
           </button>
         </div>
       )}
+      <ImageLightbox
+        images={filteredProjects.map((p) => ({
+          src: p.image.localPath,
+          alt: p.image.alt,
+          title: p.title,
+          subtitle: `${p.location} • ${ui.categoryLabels[p.category]}`,
+        }))}
+        currentIndex={lightboxIndex}
+        isOpen={lightboxIndex !== null}
+        onClose={() => setLightboxIndex(null)}
+        onNavigate={setLightboxIndex}
+      />
     </div>
   );
 }

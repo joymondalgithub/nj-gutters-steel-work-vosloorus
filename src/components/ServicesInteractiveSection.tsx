@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock,
+  Maximize2,
   ShieldCheck,
   Users,
 } from "lucide-react";
@@ -15,6 +16,7 @@ import { SERVICES, SITE_INFO, type ServiceSlug } from "@/data/siteData";
 import { getUiStrings } from "@/data/uiStrings";
 import { useLanguage } from "@/context/LanguageContext";
 import { ManagedMediaImage } from "@/components/ManagedMediaImage";
+import { ImageLightbox } from "@/components/ImageLightbox";
 
 const CASCADE_GRID_VARIANTS = {
   hidden: {},
@@ -44,6 +46,7 @@ export function ServicesInteractiveSection() {
   const [expandedCardSlug, setExpandedCardSlug] = useState<ServiceSlug | null>(
     null
   );
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
     const onSelectService = (event: Event) => {
@@ -117,11 +120,28 @@ export function ServicesInteractiveSection() {
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               className="group/img relative aspect-[16/10] max-h-[280px] w-full overflow-hidden rounded-xl border border-border-warm bg-cream transition-colors duration-300 hover:border-gold/60"
             >
-              <ManagedMediaImage
-                key={`${activeService.image.localPath}-${activeService.image.url}`}
-                image={activeService.image}
-                className="h-full w-full object-cover object-center transition-transform duration-500 group-hover/img:scale-105"
-              />
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  const idx = services.findIndex(
+                    (s) => s.slug === activeService.slug
+                  );
+                  setLightboxIndex(idx >= 0 ? idx : 0);
+                }}
+                aria-label={`View full photo of ${activeService.title}`}
+                className="relative block h-full w-full cursor-zoom-in text-left focus:outline-none focus:ring-2 focus:ring-gold"
+              >
+                <ManagedMediaImage
+                  key={`${activeService.image.localPath}-${activeService.image.url}`}
+                  image={activeService.image}
+                  className="h-full w-full object-cover object-center transition-transform duration-500 group-hover/img:scale-105"
+                />
+                <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md bg-navy/85 px-2.5 py-1 text-[11px] font-semibold text-white opacity-90 shadow-xs backdrop-blur-xs transition-opacity group-hover/img:opacity-100">
+                  <Maximize2 className="h-3 w-3 text-gold" aria-hidden="true" />
+                  <span>View Photo</span>
+                </span>
+              </button>
             </motion.div>
 
             <div className="rounded-xl bg-navy p-5 text-white shadow-sm">
@@ -229,13 +249,25 @@ export function ServicesInteractiveSection() {
               className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border-warm bg-surface shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:shadow-md"
             >
               <div className="p-4 pb-0">
-                <div className="relative aspect-[16/10] max-h-[200px] w-full overflow-hidden rounded-xl border border-border-warm bg-cream transition-colors duration-300 hover:border-gold/60">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLightboxIndex(index);
+                  }}
+                  aria-label={`View full photo of ${service.title}`}
+                  className="relative block aspect-[16/10] max-h-[200px] w-full cursor-zoom-in overflow-hidden rounded-xl border border-border-warm bg-cream text-left transition-colors duration-300 hover:border-gold/60 focus:outline-none focus:ring-2 focus:ring-gold"
+                >
                   <ManagedMediaImage
                     key={`card-${service.image.localPath}-${service.image.url}`}
                     image={service.image}
                     className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
-                </div>
+                  <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md bg-navy/85 px-2.5 py-1 text-[11px] font-semibold text-white opacity-90 shadow-xs backdrop-blur-xs transition-opacity group-hover:opacity-100">
+                    <Maximize2 className="h-3 w-3 text-gold" aria-hidden="true" />
+                    <span>View Photo</span>
+                  </span>
+                </button>
               </div>
 
               <div className="flex flex-1 flex-col justify-between p-6">
@@ -336,6 +368,18 @@ export function ServicesInteractiveSection() {
           );
         })}
       </motion.div>
+      <ImageLightbox
+        images={services.map((s) => ({
+          src: s.image.localPath,
+          alt: s.image.alt,
+          title: s.title,
+          subtitle: `${SITE_INFO.name} • ${s.timeline}`,
+        }))}
+        currentIndex={lightboxIndex}
+        isOpen={lightboxIndex !== null}
+        onClose={() => setLightboxIndex(null)}
+        onNavigate={setLightboxIndex}
+      />
     </div>
   );
 }

@@ -447,7 +447,7 @@ function EstimateFormBase({
               <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">
                 {ui.form.selectCity}
               </p>
-              <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {cityOptions.map((cityName) => (
                   <button
                     key={cityName}
@@ -483,7 +483,7 @@ function EstimateFormBase({
               <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">
                 {ui.form.timelineLabel}
               </p>
-              <div className="mt-2 grid grid-cols-2 gap-2">
+              <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {ui.form.timelines.map((option, idx) => (
                   <button
                     key={option}
@@ -505,7 +505,7 @@ function EstimateFormBase({
               <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">
                 Estimated Scope / Budget Range
               </p>
-              <div className="mt-2 grid grid-cols-2 gap-2">
+              <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {budgetPresets.map((preset) => (
                   <button
                     key={preset}

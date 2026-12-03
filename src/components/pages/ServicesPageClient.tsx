@@ -1,17 +1,20 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Clock, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, Maximize2, Phone, ShieldCheck } from "lucide-react";
 import { SERVICES, SITE_INFO } from "@/data/siteData";
 import { getUiStrings } from "@/data/uiStrings";
 import { useLanguage } from "@/context/LanguageContext";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ManagedMediaImage } from "@/components/ManagedMediaImage";
+import { ImageLightbox } from "@/components/ImageLightbox";
 
 export function ServicesPageClient() {
   const { language } = useLanguage();
   const ui = getUiStrings(language);
   const services = SERVICES;
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
     <>
@@ -48,12 +51,26 @@ export function ServicesPageClient() {
                   index % 2 === 1 ? "lg:order-2" : ""
                 }`}
               >
-                <ManagedMediaImage
-                  key={`${service.image.localPath}-${service.image.url}`}
-                  image={service.image}
-                  className="h-full w-full object-cover object-center"
-                />
-                <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLightboxIndex(index);
+                  }}
+                  aria-label={`View full photo of ${service.title}`}
+                  className="group relative block h-full w-full cursor-zoom-in text-left focus:outline-none focus:ring-2 focus:ring-gold"
+                >
+                  <ManagedMediaImage
+                    key={`${service.image.localPath}-${service.image.url}`}
+                    image={service.image}
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-navy/85 px-2.5 py-1 text-[11px] font-semibold text-white shadow-xs backdrop-blur-xs">
+                    <Maximize2 className="h-3 w-3 text-gold" aria-hidden="true" />
+                    <span>View Photo</span>
+                  </span>
+                </button>
+                <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
                   <span className="inline-flex items-center gap-1.5 rounded-md bg-white/95 px-3 py-1.5 text-ink shadow-sm">
                     <Clock className="h-3.5 w-3.5 text-gold-hover" aria-hidden="true" />
                     {service.timeline}
@@ -152,6 +169,18 @@ export function ServicesPageClient() {
           </div>
         </div>
       </section>
+      <ImageLightbox
+        images={services.map((s) => ({
+          src: s.image.localPath,
+          alt: s.image.alt,
+          title: s.title,
+          subtitle: `${SITE_INFO.name} • ${s.timeline}`,
+        }))}
+        currentIndex={lightboxIndex}
+        isOpen={lightboxIndex !== null}
+        onClose={() => setLightboxIndex(null)}
+        onNavigate={setLightboxIndex}
+      />
     </>
   );
 }

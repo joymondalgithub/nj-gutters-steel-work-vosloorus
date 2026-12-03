@@ -12,6 +12,7 @@ import {
   Globe,
   Hammer,
   MapPin,
+  Maximize2,
   MessageCircle,
   Phone,
   ShieldCheck,
@@ -36,6 +37,7 @@ import { BeforeAfterPairsSection } from "@/components/BeforeAfterPairsSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ManagedMediaImage } from "@/components/ManagedMediaImage";
 import { ContactWorkspace } from "@/components/ContactWorkspace";
+import { ImageLightbox, type LightboxImageItem } from "@/components/ImageLightbox";
 
 const PILLAR_ICONS = [Hammer, ShieldCheck, Globe, Award] as const;
 
@@ -57,6 +59,8 @@ export function HomePageClient() {
   const [focusedAreaId, setFocusedAreaId] = useState<string>(
     serviceAreas[0]?.id ?? "area-vosloorus"
   );
+  const [lightboxItems, setLightboxItems] = useState<LightboxImageItem[]>([]);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const scrollToSection = (sectionId: string) => {
     const target = document.getElementById(sectionId);
@@ -186,7 +190,7 @@ export function HomePageClient() {
           />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-18 sm:px-6 sm:pb-18 sm:pt-22 lg:px-8 lg:pt-26">
+        <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-12 sm:px-6 sm:pb-16 sm:pt-18 lg:px-8 lg:pt-22">
           <div className="max-w-2xl text-left">
             <motion.div
               initial={{ opacity: 0, y: -20 }}
@@ -418,11 +422,33 @@ export function HomePageClient() {
               className="space-y-6 lg:sticky lg:top-28 lg:col-span-5"
             >
               <div className="relative aspect-[4/3] max-h-[320px] overflow-hidden rounded-2xl border border-border-warm bg-surface shadow-sm">
-                <ManagedMediaImage
-                  image={SITE_MEDIA.aboutTeamBanner}
-                  className="h-full w-full object-cover object-center"
-                />
-                <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-border-warm bg-white/95 p-4 text-ink shadow-lg backdrop-blur-xs">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLightboxItems([
+                      {
+                        src: SITE_MEDIA.aboutTeamBanner.localPath,
+                        alt: SITE_MEDIA.aboutTeamBanner.alt,
+                        title: SITE_INFO.name,
+                        subtitle: SITE_INFO.licenseBadge,
+                      },
+                    ]);
+                    setLightboxIndex(0);
+                  }}
+                  aria-label="View full steel fabrication photo"
+                  className="group relative block h-full w-full cursor-zoom-in text-left focus:outline-none focus:ring-2 focus:ring-gold"
+                >
+                  <ManagedMediaImage
+                    image={SITE_MEDIA.aboutTeamBanner}
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-navy/85 px-2.5 py-1 text-[11px] font-semibold text-white shadow-xs backdrop-blur-xs">
+                    <Maximize2 className="h-3 w-3 text-gold" aria-hidden="true" />
+                    <span>View Photo</span>
+                  </span>
+                </button>
+                <div className="pointer-events-none absolute bottom-4 left-4 right-4 rounded-xl border border-border-warm bg-white/95 p-4 text-ink shadow-lg backdrop-blur-xs">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold-hover">
                     <UserCheck className="h-4 w-4" aria-hidden="true" />
                     <span>{ui.aboutPage.execLabel}</span>
@@ -918,12 +944,34 @@ export function HomePageClient() {
                           index % 2 === 1 ? "lg:order-2" : ""
                         }`}
                       >
-                        <ManagedMediaImage
-                          key={`${area.image.localPath}-${area.image.url}`}
-                          image={area.image}
-                          className="h-full w-full object-cover object-center"
-                        />
-                        <div className="absolute bottom-4 left-4">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setLightboxItems(
+                              serviceAreas.map((a) => ({
+                                src: a.image.localPath,
+                                alt: a.image.alt,
+                                title: a.headline,
+                                subtitle: `${a.city}, ${a.state}`,
+                              }))
+                            );
+                            setLightboxIndex(index);
+                          }}
+                          aria-label={`View full photo of ${area.city}`}
+                          className="group relative block h-full w-full cursor-zoom-in text-left focus:outline-none focus:ring-2 focus:ring-gold"
+                        >
+                          <ManagedMediaImage
+                            key={`${area.image.localPath}-${area.image.url}`}
+                            image={area.image}
+                            className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                          />
+                          <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-navy/85 px-2.5 py-1 text-[11px] font-semibold text-white shadow-xs backdrop-blur-xs">
+                            <Maximize2 className="h-3 w-3 text-gold" aria-hidden="true" />
+                            <span>View Photo</span>
+                          </span>
+                        </button>
+                        <div className="pointer-events-none absolute bottom-4 left-4">
                           <span className="inline-flex items-center gap-1.5 rounded-md bg-white/95 px-3 py-1.5 text-xs font-bold text-ink shadow-sm">
                             <MapPin
                               className="h-3.5 w-3.5 text-gold-hover"
@@ -1081,6 +1129,13 @@ export function HomePageClient() {
           </SectionReveal>
         </div>
       </section>
+      <ImageLightbox
+        images={lightboxItems}
+        currentIndex={lightboxIndex}
+        isOpen={lightboxIndex !== null}
+        onClose={() => setLightboxIndex(null)}
+        onNavigate={setLightboxIndex}
+      />
     </>
   );
 }

@@ -42,11 +42,9 @@ export const metadata: Metadata = {
   description:
     "N.J Gutters and steel work — Expert Gutters, Steel Fabrication & Property Maintenance in Vosloorus (and surrounding areas). Specializing in Gutters, Paving, Carports, Gamazine installation, Painting, Aluminum door, Baglars, Gates motors installation, and Gates installation. Call 0685330689 for a free quote.",
   icons: {
-    icon: [
-      { url: "/images/logo.jpeg", type: "image/jpeg" },
-    ],
-    shortcut: ["/images/logo.jpeg"],
-    apple: [{ url: "/images/logo.jpeg", type: "image/jpeg" }],
+    icon: [{ url: "/images/nj-mark.svg", type: "image/svg+xml" }],
+    shortcut: ["/images/nj-mark.svg"],
+    apple: [{ url: "/images/nj-mark.svg", type: "image/svg+xml" }],
   },
   openGraph: {
     type: "website",
@@ -57,9 +55,9 @@ export const metadata: Metadata = {
       "Expert Gutters, Steel Fabrication & Property Maintenance in Vosloorus: Gutters, Paving, Carports, Gamazine installation, Painting, Aluminum door, Baglars, Gates motors & Gates installation. Call 0685330689.",
     images: [
       {
-        url: "/images/logo.jpeg",
-        width: 990,
-        height: 978,
+        url: "/images/nj-mark.svg",
+        width: 512,
+        height: 512,
         alt: "N.J Gutters and steel work — Vosloorus",
       },
     ],
@@ -69,7 +67,7 @@ export const metadata: Metadata = {
     title: `${SITE_INFO.name} | Gutters, Paving & Steel Services in Vosloorus`,
     description:
       "Gutters, Paving, Carports, Gamazine, Painting, Aluminum doors, Baglars, Gate motors & Gates in Vosloorus. Call 0685330689 for a free quote.",
-    images: ["/images/logo.jpeg"],
+    images: ["/images/nj-mark.svg"],
   },
 };
 

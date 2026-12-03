@@ -51,11 +51,17 @@ export function BeforeAfterSlider({ item }: BeforeAfterSliderProps) {
       </div>
 
       {/* Interactive Split-Slider Viewport */}
-      <div className="relative aspect-[16/10] max-h-[300px] w-full select-none overflow-hidden rounded-xl border border-border-warm bg-navy">
+      <div
+        className={`relative w-full select-none overflow-hidden rounded-xl border border-border-warm bg-cream ${
+          item.afterImage.aspectClass === "aspect-[3/4]"
+            ? "mx-auto aspect-[3/4] max-w-[340px]"
+            : "aspect-[4/3]"
+        }`}
+      >
         {/* After Image (Full Base) */}
         <ManagedMediaImage
           image={item.afterImage}
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full object-contain object-center"
         />
 
         {/* Before Image (Clipped by position%) */}
@@ -65,7 +71,7 @@ export function BeforeAfterSlider({ item }: BeforeAfterSliderProps) {
         >
           <ManagedMediaImage
             image={item.beforeImage}
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-contain object-center"
           />
         </div>
 
@@ -103,7 +109,7 @@ export function BeforeAfterSlider({ item }: BeforeAfterSliderProps) {
           onPointerCancel={() => setIsDragging(false)}
           onBlur={() => setIsDragging(false)}
           onChange={(e) => setPosition(Number(e.target.value))}
-          className="absolute inset-0 z-30 h-full w-full cursor-ew-resize opacity-0"
+          className="absolute inset-0 z-30 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
         />
       </div>
 

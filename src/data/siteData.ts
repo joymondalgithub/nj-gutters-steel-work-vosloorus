@@ -29,6 +29,8 @@ export interface ManagedImage {
   alt: string;
   /** Optional Tailwind object-position class for edge-to-edge focal alignment */
   objectPosition?: string;
+  /** Natural aspect ratio class matching the image dimensions */
+  aspectClass?: string;
 }
 
 export interface FaqItem {
@@ -139,7 +141,7 @@ export const SITE_INFO = {
   shortName: "N.J Gutters and steel work",
   monogram: "NJ",
   tagline: "Expert Gutters, Steel Fabrication & Property Maintenance in Vosloorus",
-  logoUrl: "/images/logo.jpeg",
+  logoUrl: "/images/nj-mark.svg",
   phoneDisplay: "0685330689",
   phoneInternational: "0685330689",
   phoneHref: "tel:0685330689",
@@ -169,6 +171,7 @@ export const SITE_MEDIA = {
     url: "/images/about-steel-work.jpg",
     localPath: "/images/about-steel-work.jpg",
     alt: "Quality steel work, gutters, carports, and property installation in Vosloorus",
+    aspectClass: "aspect-video",
   },
 } as const;
 
@@ -215,6 +218,7 @@ export const SERVICES: ServiceItem[] = [
       localPath: "/images/services/gutters.jpg",
       alt: "Professional gutter installation and roofline drainage in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[4/3]",
     },
     deliverables: [
       "Full roof gutter supply and precision installation",
@@ -285,6 +289,7 @@ export const SERVICES: ServiceItem[] = [
       localPath: "/images/services/paving.jpg",
       alt: "Clean driveway and yard paving installation in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[4/3]",
     },
     deliverables: [
       "Ground clearing, leveling, and base compaction",
@@ -355,6 +360,7 @@ export const SERVICES: ServiceItem[] = [
       localPath: "/images/services/carports.jpg",
       alt: "Custom steel carport fabrication and installation in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[4/3]",
     },
     deliverables: [
       "Heavy-duty steel posts concreted into solid footings",
@@ -425,6 +431,7 @@ export const SERVICES: ServiceItem[] = [
       localPath: "/images/services/gamazine.jpg",
       alt: "Professional gamazine wall coating installation in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[4/3]",
     },
     deliverables: [
       "Wall cleaning, crack filling, and loose-paint scraping",
@@ -495,6 +502,7 @@ export const SERVICES: ServiceItem[] = [
       localPath: "/images/services/painting.jpg",
       alt: "Interior and exterior house painting preparation in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[4/3]",
     },
     deliverables: [
       "Interior walls, ceilings, doors, and trim",
@@ -565,6 +573,7 @@ export const SERVICES: ServiceItem[] = [
       localPath: "/images/services/aluminum-door.jpg",
       alt: "Modern aluminum door installation in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[4/3]",
     },
     deliverables: [
       "Accurate opening measurement and frame sizing",
@@ -635,6 +644,7 @@ export const SERVICES: ServiceItem[] = [
       localPath: "/images/about-steel-work.jpg",
       alt: "Custom welded steel baglars and security bars in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-video",
     },
     deliverables: [
       "Custom window and door measurements",
@@ -705,6 +715,7 @@ export const SERVICES: ServiceItem[] = [
       localPath: "/images/services/gate-motors.jpg",
       alt: "Automated gate motor installation and track setup in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[4/3]",
     },
     deliverables: [
       "Concrete motor base mounting and anti-theft bracket",
@@ -775,6 +786,7 @@ export const SERVICES: ServiceItem[] = [
       localPath: "/images/services/gates.jpg",
       alt: "Custom steel driveway and pedestrian gate installation in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[4/3]",
     },
     deliverables: [
       "Custom steel sliding, swing, or pedestrian gate fabrication",
@@ -850,6 +862,7 @@ export const PROJECTS: ProjectItem[] = [
       localPath: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.52 AM.jpeg",
       alt: "Double IBR steel carport installation in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[4/3]",
     },
   },
   {
@@ -873,6 +886,7 @@ export const PROJECTS: ProjectItem[] = [
       localPath: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.51 AM (3).jpeg",
       alt: "Custom steel sliding driveway gate in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[3/4]",
     },
   },
   {
@@ -892,10 +906,11 @@ export const PROJECTS: ProjectItem[] = [
       "Excavated soft soil, compacted crusher run base, and laid interlocking pavers with clean kerbs.",
     highlights: ["Compacted Base", "Interlocking Pavers", "Stormwater Slope"],
     image: {
-      url: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.48 AM (2).jpeg",
-      localPath: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.48 AM (2).jpeg",
-      alt: "Interlocking driveway paving and arched carport in Vosloorus",
+      url: "/images/services/paving.jpg",
+      localPath: "/images/services/paving.jpg",
+      alt: "Interlocking driveway paving installation in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[4/3]",
     },
   },
   {
@@ -919,6 +934,7 @@ export const PROJECTS: ProjectItem[] = [
       localPath: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.50 AM (2).jpeg",
       alt: "Exterior gamazine wall coating and trim painting in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[3/4]",
     },
   },
   {
@@ -942,6 +958,7 @@ export const PROJECTS: ProjectItem[] = [
       localPath: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.49 AM (2).jpeg",
       alt: "Modern charcoal aluminum entrance door installation in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[3/4]",
     },
   },
   {
@@ -965,6 +982,7 @@ export const PROJECTS: ProjectItem[] = [
       localPath: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.44 AM.jpeg",
       alt: "Full roofline gutter and downpipe replacement in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[4/3]",
     },
   },
 ];
@@ -990,6 +1008,7 @@ export const ARCHIVE_PROJECTS: ProjectItem[] = [
       localPath: "/images/services/gate-motors.jpg",
       alt: "Automated sliding gate motor installation in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[4/3]",
     },
   },
   {
@@ -1013,6 +1032,7 @@ export const ARCHIVE_PROJECTS: ProjectItem[] = [
       localPath: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.46 AM.jpeg",
       alt: "Freshly painted residential walls and trim in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[3/4]",
     },
   },
   {
@@ -1036,6 +1056,7 @@ export const ARCHIVE_PROJECTS: ProjectItem[] = [
       localPath: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.49 AM.jpeg",
       alt: "Custom welded steel security gate and baglars in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[3/4]",
     },
   },
 ];
@@ -1062,12 +1083,14 @@ export const BEFORE_AFTER_PAIRS: BeforeAfterItem[] = [
       localPath: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.47 AM.jpeg",
       alt: "Before: Arched steel carport frame under construction in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[3/4]",
     },
     afterImage: {
       url: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.50 AM (1).jpeg",
       localPath: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.50 AM (1).jpeg",
       alt: "After: Completed arched steel carport with full roof sheeting in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[3/4]",
     },
   },
   {
@@ -1091,12 +1114,14 @@ export const BEFORE_AFTER_PAIRS: BeforeAfterItem[] = [
       localPath: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.52 AM (1).jpeg",
       alt: "Before: Double steel carport frame and roof sheeting in progress in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[4/3]",
     },
     afterImage: {
       url: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.52 AM.jpeg",
       localPath: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.52 AM.jpeg",
       alt: "After: Completed double IBR steel carport in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[4/3]",
     },
   },
   {
@@ -1120,12 +1145,14 @@ export const BEFORE_AFTER_PAIRS: BeforeAfterItem[] = [
       localPath: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.45 AM (1).jpeg",
       alt: "Before: Carport frame and unpainted boundary wall in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[3/4]",
     },
     afterImage: {
       url: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.47 AM (2).jpeg",
       localPath: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.47 AM (2).jpeg",
       alt: "After: Finished steel carport and freshly painted boundary wall in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[3/4]",
     },
   },
 ];
@@ -1201,10 +1228,11 @@ export const SERVICE_AREAS: ServiceAreaItem[] = [
     ],
     serviceCities: ["Vosloorus", "Surrounding Areas"],
     image: {
-      url: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.48 AM (2).jpeg",
-      localPath: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.48 AM (2).jpeg",
-      alt: "Completed interlocking paving and steel carport in Vosloorus",
+      url: "/images/services/paving.jpg",
+      localPath: "/images/services/paving.jpg",
+      alt: "Completed interlocking paving installation in Vosloorus",
       objectPosition: "object-center",
+      aspectClass: "aspect-[4/3]",
     },
   },
   {
@@ -1229,6 +1257,7 @@ export const SERVICE_AREAS: ServiceAreaItem[] = [
       localPath: "/images/picture/WhatsApp Image 2026-12-03 at 6.16.51 AM (3).jpeg",
       alt: "Custom steel sliding gate and arched carport in Vosloorus surrounding areas",
       objectPosition: "object-center",
+      aspectClass: "aspect-[3/4]",
     },
   },
 ];

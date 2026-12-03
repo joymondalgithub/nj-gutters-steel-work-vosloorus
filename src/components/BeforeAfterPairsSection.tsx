@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, ChevronUp, Layers } from "lucide-react";
 import type { BeforeAfterItem } from "@/data/siteData";
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
@@ -13,6 +14,7 @@ export function BeforeAfterPairsSection({
   items,
 }: BeforeAfterPairsSectionProps) {
   const [showAll, setShowAll] = useState(false);
+  const prefersReduced = useReducedMotion();
 
   const visibleItems = showAll ? items : items.slice(0, 2);
   const remainingCount = Math.max(0, items.length - 2);
@@ -20,8 +22,20 @@ export function BeforeAfterPairsSection({
   return (
     <div className="space-y-8">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {visibleItems.map((item) => (
-          <BeforeAfterSlider key={item.id} item={item} />
+        {visibleItems.map((item, idx) => (
+          <motion.div
+            key={item.id}
+            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{
+              duration: prefersReduced ? 0.01 : 0.48,
+              delay: prefersReduced ? 0 : Math.min(idx * 0.08, 0.24),
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            <BeforeAfterSlider item={item} />
+          </motion.div>
         ))}
       </div>
 

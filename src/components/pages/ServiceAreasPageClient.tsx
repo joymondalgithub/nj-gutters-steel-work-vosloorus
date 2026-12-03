@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -7,6 +8,7 @@ import {
   Clock,
   ExternalLink,
   MapPin,
+  Maximize2,
   Phone,
   ShieldCheck,
 } from "lucide-react";
@@ -15,11 +17,13 @@ import { getUiStrings } from "@/data/uiStrings";
 import { useLanguage } from "@/context/LanguageContext";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ManagedMediaImage } from "@/components/ManagedMediaImage";
+import { ImageLightbox } from "@/components/ImageLightbox";
 
 export function ServiceAreasPageClient() {
   const { language } = useLanguage();
   const ui = getUiStrings(language);
   const serviceAreas = SERVICE_AREAS;
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
     <>
@@ -141,12 +145,26 @@ export function ServiceAreasPageClient() {
                   index % 2 === 1 ? "lg:order-2" : ""
                 }`}
               >
-                <ManagedMediaImage
-                  key={`${area.image.localPath}-${area.image.url}`}
-                  image={area.image}
-                  className="h-full w-full object-cover object-center"
-                />
-                <div className="absolute bottom-4 left-4">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLightboxIndex(index);
+                  }}
+                  aria-label={`View full photo of ${area.city}`}
+                  className="group relative block h-full w-full cursor-zoom-in text-left focus:outline-none focus:ring-2 focus:ring-gold"
+                >
+                  <ManagedMediaImage
+                    key={`${area.image.localPath}-${area.image.url}`}
+                    image={area.image}
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-navy/85 px-2.5 py-1 text-[11px] font-semibold text-white shadow-xs backdrop-blur-xs">
+                    <Maximize2 className="h-3 w-3 text-gold" aria-hidden="true" />
+                    <span>View Photo</span>
+                  </span>
+                </button>
+                <div className="pointer-events-none absolute bottom-4 left-4">
                   <span className="inline-flex items-center gap-1.5 rounded-md bg-white/95 px-3 py-1.5 text-xs font-bold text-ink shadow-sm">
                     <MapPin className="h-3.5 w-3.5 text-gold-hover" aria-hidden="true" />
                     {area.city}, {area.state}
@@ -269,6 +287,18 @@ export function ServiceAreasPageClient() {
           </div>
         </div>
       </section>
+      <ImageLightbox
+        images={serviceAreas.map((a) => ({
+          src: a.image.localPath,
+          alt: a.image.alt,
+          title: a.headline,
+          subtitle: `${a.city}, ${a.state}`,
+        }))}
+        currentIndex={lightboxIndex}
+        isOpen={lightboxIndex !== null}
+        onClose={() => setLightboxIndex(null)}
+        onNavigate={setLightboxIndex}
+      />
     </>
   );
 }
