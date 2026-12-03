@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0F172A;
+  --navy-deep: #090E1A;
+  --cream: #F8FAFC;
+  --surface: #FFFFFF;
+  --border-warm: rgba(15, 23, 42, 0.12);
+  --gold: #2563EB;
+  --gold-hover: #1D4ED8;
+  --ink: #0F172A;
+  --ink-muted: #475569;
+  --on-dark: #FFFFFF;
+  --on-dark-muted: #CBD5E1;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-cream: var(--cream);
+  --color-surface: var(--surface);
+  --color-border-warm: var(--border-warm);
+  --color-gold: var(--gold);
+  --color-gold-hover: var(--gold-hover);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-ui: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.015em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
